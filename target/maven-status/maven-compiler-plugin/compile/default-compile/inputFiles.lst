@@ -1,0 +1,6 @@
+/workspaces/JavaSECourse_SQL_and_Databases/src/main/java/com/javase/sqlanddatabase/main/Main.java
+/workspaces/JavaSECourse_SQL_and_Databases/src/main/java/com/javase/sqlanddatabase/model/Employee.java
+/workspaces/JavaSECourse_SQL_and_Databases/src/main/java/com/javase/sqlanddatabase/repository/EmployeeRepository.java
+/workspaces/JavaSECourse_SQL_and_Databases/src/main/java/com/javase/sqlanddatabase/repository/Repository.java
+/workspaces/JavaSECourse_SQL_and_Databases/src/main/java/com/javase/sqlanddatabase/util/DatabaseConnection.java
+/workspaces/JavaSECourse_SQL_and_Databases/src/main/java/com/javase/sqlanddatabase/view/SwinApp.java

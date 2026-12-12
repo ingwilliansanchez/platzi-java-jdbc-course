@@ -13,8 +13,14 @@ import com.javase.sqlanddatabase.util.DatabaseConnection;
 public class EmployeeRepository implements Repository<Employee> {
 
     private Connection getConnection() throws SQLException {
-        // Implement your logic to obtain a database connection here
-        return DatabaseConnection.getInstance();
+        Connection connection = DatabaseConnection.getInstance();
+        if (connection == null) {
+            throw new SQLException("No se pudo establecer la conexión con la base de datos.");
+        }
+        if (connection.getAutoCommit()){
+            connection.setAutoCommit(false);
+        }
+        return connection;
     }
 
     @Override
@@ -75,8 +81,10 @@ public class EmployeeRepository implements Repository<Employee> {
             }
             //Execute the update to insert or update the employee in the database
             stmt.executeUpdate();
+            getConnection().commit();
         } catch (SQLException e) {
             e.printStackTrace();
+            getConnection().rollback();
             throw e; // Rethrow the exception to be handled by the caller
         }
     }
@@ -86,9 +94,6 @@ public class EmployeeRepository implements Repository<Employee> {
         try (PreparedStatement stmt = getConnection().prepareStatement("DELETE FROM employees WHERE id = ?")) {
             stmt.setInt(1, id);
             stmt.executeUpdate();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            // Handle the exception appropriately (e.g., log it, rethrow it, etc.)   
         }
     }
 
