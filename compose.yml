@@ -1,0 +1,35 @@
+services:
+  java-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspaces/JavaSECourse_SQL_and_Databases
+    volumes:
+      - .:/workspaces/JavaSECourse_SQL_and_Databases
+    command: ["sleep", "infinity"]
+    stdin_open: true
+    tty: true
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:9.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: java_course
+      MYSQL_USER: java_user
+      MYSQL_PASSWORD: java_dev_password
+    ports:
+      - 3306:3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  mysql_data:

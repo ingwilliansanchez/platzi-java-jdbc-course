@@ -1,0 +1,28 @@
+{
+  "name": "Java 21",
+  "dockerComposeFile": "../compose.yml",
+  "service": "java-dev",
+  "runServices": ["mysql"],
+  "shutdownAction": "stopCompose",
+  "overrideCommand": false,
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "remoteUser": "wsanchez",
+  "updateRemoteUserUID": true,
+  "postCreateCommand": "if [ -d src ] && find src -name '*.java' -print -quit | grep -q .; then mkdir -p out && find src -name '*.java' -print0 | xargs -0 javac -d out; else echo 'No Java sources found; skipping compilation.'; fi",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "dotjoshjohnson.xml",
+        "vmware.vscode-boot-dev-pack",
+        "redhat.java",
+        "vscjava.vscode-spring-initializr",
+        "cweijan.vscode-mysql-client2",
+        "mhutchie.git-graph",
+        "eamodio.gitlens",
+        "github.copilot-chat",
+        "github.vscode-pull-request-github"
+      ]
+    }
+  }
+}
