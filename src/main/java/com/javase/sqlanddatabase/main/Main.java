@@ -1,4 +1,4 @@
-package com.javase.sqlanddatabase;
+package com.javase.sqlanddatabase.main;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -6,15 +6,15 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 
+import com.javase.sqlanddatabase.util.DatabaseConnection;
+
 public class Main {
     public static void main(String[] args) {
-        String url = "jdbc:mysql://mysql:3306/java_course";
-        String username = "java_user";
-        String password = "java_dev_password";
+        
 
         try (
-            Connection conn = DriverManager.getConnection(url, username, password);
-            PreparedStatement pstmt = conn.prepareStatement("INSERT INTO users(name, email, password, create_time) VALUES(?, ?, ?, NOW())");
+            Connection conn = DatabaseConnection.getInstance();
+            //PreparedStatement pstmt = conn.prepareStatement("INSERT INTO users(name, email, password, create_time) VALUES(?, ?, ?, NOW())");
             Statement stmt = conn.createStatement();
             ResultSet rs = stmt.executeQuery("SELECT * FROM users")
         ) {
@@ -23,7 +23,7 @@ public class Main {
 
             // 1. INSERT register user
             // For inserting a new user into the database, you have to use the INSERT SQL stament and the PreparedStament class.
-            String insertSql = "INSERT INTO users(name, email, password, create_time) VALUES(?, ?, ?, NOW())";
+            /*String insertSql = "INSERT INTO users(name, email, password, create_time) VALUES(?, ?, ?, NOW())";
             pstmt.setString(1, "John Doe");
             pstmt.setString(2, "john.doe1@example.com");
             pstmt.setString(3, "password123");
@@ -44,7 +44,7 @@ public class Main {
             pstmt.setString(1, "john.doe1@example.com");
 
             pstmt.executeUpdate();
-            System.out.println("User deleted successfully!");
+            System.out.println("User deleted successfully!");*/
 
             //3. SELECT users
             while (rs.next()) {
