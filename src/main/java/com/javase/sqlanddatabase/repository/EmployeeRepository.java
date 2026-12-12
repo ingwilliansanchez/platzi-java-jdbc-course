@@ -13,7 +13,7 @@ import com.javase.sqlanddatabase.util.DatabaseConnection;
 public class EmployeeRepository implements Repository<Employee> {
 
     private Connection getConnection() throws SQLException {
-        Connection connection = DatabaseConnection.getInstance();
+        Connection connection = DatabaseConnection.getConnection();
         if (connection == null) {
             throw new SQLException("No se pudo establecer la conexión con la base de datos.");
         }
@@ -27,7 +27,8 @@ public class EmployeeRepository implements Repository<Employee> {
     public List<Employee> findAll() throws SQLException {
         List<Employee> employeeList = new ArrayList<>();
 
-        try (Statement stmt = getConnection().createStatement();
+        try ( Connection connection = getConnection();
+            Statement stmt = getConnection().createStatement();
             ResultSet rs = stmt.executeQuery("SELECT * FROM employees")) {
             while (rs.next()) {
                 employeeList.add(mapRowToEmployee(rs));
@@ -44,7 +45,9 @@ public class EmployeeRepository implements Repository<Employee> {
     public Employee findById(int id) throws SQLException {
         // TODO Auto-generated method stub
         Employee employee = null;
-        try (PreparedStatement stmt = getConnection().prepareStatement("SELECT * FROM employees WHERE id = ?")) {
+        try (
+            Connection connection = getConnection();
+            PreparedStatement stmt = connection.prepareStatement("SELECT * FROM employees WHERE id = ?")) {
             stmt.setInt(1, id);
             try (ResultSet rs = stmt.executeQuery()) {
                 if (rs.next()) {
@@ -70,7 +73,9 @@ public class EmployeeRepository implements Repository<Employee> {
             sql = "INSERT INTO employees (first_name, last_name, email, phone_number, salary) VALUES (?, ?, ?, ?, ?)";
         }
         //Try with resources to automatically close the PreparedStatement
-        try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
+        try (
+            Connection connection = getConnection();
+            PreparedStatement stmt = connection.prepareStatement(sql)) {
             stmt.setString(1, t.getFirstName());
             stmt.setString(2, t.getLastName());
             stmt.setString(3, t.getEmail());
@@ -91,7 +96,9 @@ public class EmployeeRepository implements Repository<Employee> {
 
     @Override
     public void delete(int id) throws SQLException {
-        try (PreparedStatement stmt = getConnection().prepareStatement("DELETE FROM employees WHERE id = ?")) {
+        try (
+            Connection connection = getConnection();
+            PreparedStatement stmt = connection.prepareStatement("DELETE FROM employees WHERE id = ?")) {
             stmt.setInt(1, id);
             stmt.executeUpdate();
         }
