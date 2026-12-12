@@ -11,5 +11,5 @@ public interface Repository <T> {
 
     void save(T t) throws SQLException; //Insert and update a record in the database
 
-    void delete(int id); //Delete a record in the database
+    void delete(int id) throws SQLException; //Delete a record in the database
 }
