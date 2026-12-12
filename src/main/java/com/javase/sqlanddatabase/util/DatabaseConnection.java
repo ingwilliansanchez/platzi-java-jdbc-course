@@ -1,7 +1,6 @@
 package com.javase.sqlanddatabase.util;
 
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.SQLException;
 
 import org.apache.commons.dbcp2.BasicDataSource;
@@ -22,6 +21,7 @@ public class DatabaseConnection {
             pool.setUrl(url);
             pool.setUsername(username);
             pool.setPassword(password);
+            pool.setDefaultAutoCommit(true);
 
             pool.setInitialSize(3);
             pool.setMinIdle(3);
