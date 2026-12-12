@@ -54,14 +54,42 @@ public class EmployeeRepository implements Repository<Employee> {
 
     @Override
     public void save(Employee t) throws SQLException {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'save'");
+        String sql; //= "INSERT INTO employees (first_name, last_name, email, phone_number, salary) VALUES (?, ?, ?, ?, ?)";
+
+        if (t.getId() > 0) {
+            // Update existing employee
+            sql = "UPDATE employees SET first_name = ?, last_name = ?, email = ?, phone_number = ?, salary = ? WHERE id = ?";
+        } else {
+            // Insert new employee
+            sql = "INSERT INTO employees (first_name, last_name, email, phone_number, salary) VALUES (?, ?, ?, ?, ?)";
+        }
+        //Try with resources to automatically close the PreparedStatement
+        try (PreparedStatement stmt = getConnection().prepareStatement(sql)) {
+            stmt.setString(1, t.getFirstName());
+            stmt.setString(2, t.getLastName());
+            stmt.setString(3, t.getEmail());
+            stmt.setString(4, t.getPhoneNumber());
+            stmt.setFloat(5, t.getSalary());
+            if (t.getId() > 0) {
+                stmt.setInt(6, t.getId());
+            }
+            //Execute the update to insert or update the employee in the database
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            throw e; // Rethrow the exception to be handled by the caller
+        }
     }
 
     @Override
-    public void delete(int id) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'delete'");
+    public void delete(int id) throws SQLException {
+        try (PreparedStatement stmt = getConnection().prepareStatement("DELETE FROM employees WHERE id = ?")) {
+            stmt.setInt(1, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            // Handle the exception appropriately (e.g., log it, rethrow it, etc.)   
+        }
     }
 
     private Employee mapRowToEmployee(ResultSet rs) throws SQLException {
