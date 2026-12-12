@@ -13,29 +13,19 @@ import com.javase.sqlanddatabase.util.DatabaseConnection;
 public class EmployeeRepository implements Repository<Employee> {
 
     private Connection getConnection() throws SQLException {
-        Connection connection = DatabaseConnection.getConnection();
-        if (connection == null) {
-            throw new SQLException("No se pudo establecer la conexión con la base de datos.");
-        }
-        if (connection.getAutoCommit()){
-            connection.setAutoCommit(false);
-        }
-        return connection;
+        return DatabaseConnection.getConnection();
     }
 
     @Override
     public List<Employee> findAll() throws SQLException {
         List<Employee> employeeList = new ArrayList<>();
 
-        try ( Connection connection = getConnection();
-            Statement stmt = getConnection().createStatement();
+        try (Connection connection = getConnection();
+            Statement stmt = connection.createStatement();
             ResultSet rs = stmt.executeQuery("SELECT * FROM employees")) {
             while (rs.next()) {
                 employeeList.add(mapRowToEmployee(rs));
             }
-        }catch (SQLException e) {
-            e.printStackTrace();
-            throw e; // Rethrow the exception to be handled by the caller
         }
 
         return employeeList;
@@ -54,16 +44,13 @@ public class EmployeeRepository implements Repository<Employee> {
                     employee = mapRowToEmployee(rs);
                 }
             }
-        } catch (SQLException e) {
-            e.printStackTrace();
-            throw e; // Rethrow the exception to be handled by the caller
         }
         return employee;
     }
 
     @Override
     public void save(Employee t) throws SQLException {
-        String sql; //= "INSERT INTO employees (first_name, last_name, email, phone_number, salary) VALUES (?, ?, ?, ?, ?)";
+        String sql;
 
         if (t.getId() > 0) {
             // Update existing employee
@@ -72,7 +59,6 @@ public class EmployeeRepository implements Repository<Employee> {
             // Insert new employee
             sql = "INSERT INTO employees (first_name, last_name, email, phone_number, salary) VALUES (?, ?, ?, ?, ?)";
         }
-        //Try with resources to automatically close the PreparedStatement
         try (
             Connection connection = getConnection();
             PreparedStatement stmt = connection.prepareStatement(sql)) {
@@ -84,13 +70,7 @@ public class EmployeeRepository implements Repository<Employee> {
             if (t.getId() > 0) {
                 stmt.setInt(6, t.getId());
             }
-            //Execute the update to insert or update the employee in the database
             stmt.executeUpdate();
-            getConnection().commit();
-        } catch (SQLException e) {
-            e.printStackTrace();
-            getConnection().rollback();
-            throw e; // Rethrow the exception to be handled by the caller
         }
     }
 

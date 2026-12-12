@@ -12,6 +12,8 @@ public class Main {
     public static void main(String[] args) {
         Repository<Employee> employeeRepository = new EmployeeRepository();
 
+        System.out.println("Bienvenido al sistema de gestión de empleados.");
+
         try (Scanner scanner = new Scanner(System.in)) {
             boolean running = true;
             while (running) {
